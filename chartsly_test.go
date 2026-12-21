@@ -226,3 +226,17 @@ func TestReadsTheKeyAndAddressFromTheEnvironment(t *testing.T) {
 		t.Fatalf("%+v %v", a, err)
 	}
 }
+
+func TestCollectionReadsItsTemplates(t *testing.T) {
+	c := server(t, func(w http.ResponseWriter, r *http.Request) {
+		reply(w, 201, map[string]any{"id": "col_1", "name": "Launch", "page_size": nil, "layers": []any{},
+			"templates": []any{map[string]any{"id": "tpl_1", "name": "OG", "width": 1200, "height": 630}}})
+	})
+	col, err := c.Collections.Create(context.Background(), &chartsly.CollectionInput{Name: "Launch", Templates: []string{"tpl_1"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(col.Templates) != 1 || col.Templates[0].ID != "tpl_1" || col.Templates[0].Width != 1200 {
+		t.Fatalf("collection %+v", col)
+	}
+}

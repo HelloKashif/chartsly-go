@@ -232,14 +232,22 @@ func (s *ChartsService) Delete(ctx context.Context, id string) error {
 
 // Collection is a set of templates rendered together with the same modifications.
 type Collection struct {
-	ID        string          `json:"id"`
-	Name      string          `json:"name"`
-	Templates []string        `json:"templates"`
-	Output    string          `json:"output,omitempty"` // images or pdf
-	PageSize  string          `json:"page_size,omitempty"`
-	Layers    json.RawMessage `json:"layers,omitempty"`
-	CreatedAt time.Time       `json:"created_at"`
-	EditedAt  *time.Time      `json:"edited_at,omitempty"`
+	ID        string               `json:"id"`
+	Name      string               `json:"name"`
+	Templates []CollectionTemplate `json:"templates"`
+	Output    string               `json:"output,omitempty"` // images or pdf
+	PageSize  string               `json:"page_size,omitempty"`
+	Layers    json.RawMessage      `json:"layers,omitempty"`
+	CreatedAt time.Time            `json:"created_at"`
+	EditedAt  *time.Time           `json:"edited_at,omitempty"`
+}
+
+// CollectionTemplate is one template of a collection, in the order its renders are listed.
+type CollectionTemplate struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	Width  int    `json:"width"`
+	Height int    `json:"height"`
 }
 
 // CollectionInput makes or changes a collection.
